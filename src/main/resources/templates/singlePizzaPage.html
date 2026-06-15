@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+
+    <th:block th:insert="~{/fragments/fragments :: stylelinks}"></th:block>
+
+</head>
+
+<body>
+
+    <div class="p-4">
+
+        <h1 th:text="|Pizza ${pizza.name}|"></h1>
+
+        <div>
+            <p>[[${pizza.description}]]</p>
+            <p>[[${pizza.price}]] €</p>
+
+            <img th:src="${pizza.image}" alt="" class="w-30">
+
+            <div th:each="offerta : ${pizza.offerte}" th:object="${offerta}" class="p-3 mt-3 bg-body-secondary w-30">
+                <h2 th:text="*{title}"></h2>
+                <p th:text="*{offerStartTime}"></p>
+                <p th:text="*{offerEndTime}"></p>
+
+                <a th:href="@{/offerta/edit-offer/{id}(id=${id})}" class="btn btn-primary mt-4">Modifica
+                    offerta</a>
+            </div>
+
+            <div class="w-50">
+                <a th:href="@{/pizze/{id}/create-offer(id=${pizza.id})}" class="btn btn-primary mt-4">Crea un nuova
+                    offerta</a>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</body>
