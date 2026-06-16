@@ -37,22 +37,22 @@ public class OfferteController {
     @GetMapping("/edit-offer/{id}")
     private String edit(@PathVariable("id") Integer id, Model model) {
 
-        model.addAttribute("pizza", repository.findById(id).get());
+        model.addAttribute("offerta", repository.findById(id).get());
 
         return "offerte/editPage";
 
     }
 
     @PostMapping("/edit-offer/{id}")
-    private String update(@Valid @ModelAttribute("pizza") Offerta editedOfferta, BindingResult bindingResult,
+    private String update(@Valid @ModelAttribute("offerta") Offerta editedOfferta, BindingResult bindingResult,
             Model model) {
         if (bindingResult.hasErrors()) {
-            return "editPage";
+            return "offerta/editPage";
         }
 
         repository.save(editedOfferta);
 
-        return "redirect:/pizze/{id}";
+        return "redirect:/pizze";
     }
 
 }

@@ -14,11 +14,11 @@
 
     <div class="p-4">
 
-        <h1>Modifica di [[${pizza.offerte.title}]]</h1>
+        <h1>Modifica di [[${offerta.title}]]</h1>
 
         <div>
 
-            <form th:action="@{/offerta/edit-offer/{id}(id=${pizza.offerte.id})}" method="post" th:object="${offerte}"
+            <form th:action="@{/offerta/edit-offer/{id}(id=${offerta.id})}" method="post" th:object="${offerta}"
                 id="pizza-form">
 
                 <div class="mb-3 p-3" th:if="${#fields.hasErrors()}">
@@ -26,6 +26,8 @@
                         <li th:each="error : ${#fields.allErrors()}" th:text="${error}" />
                     </ul>
                 </div>
+
+                <input type="hidden" th:field="*{pizza}">
 
                 <div class="mb-3">
                     <label class="form-label" for="name">Modifica il titolo dell'offerta:</label>
@@ -39,7 +41,7 @@
 
                 <div class="mb-3">
                     <label class="form-label" for="offerEndTime">Modifica la data di fine dell'offerta:</label>
-                    <input class="form-control" type="text" id="offerEndTime" th:field="*{offerEndTime}">
+                    <input class="form-control" type="date" id="offerEndTime" th:field="*{offerEndTime}">
                 </div>
 
                 <div class="d-flex justify-content-around">

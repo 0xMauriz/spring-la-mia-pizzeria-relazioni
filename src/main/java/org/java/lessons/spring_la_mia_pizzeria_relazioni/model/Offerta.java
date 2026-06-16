@@ -10,6 +10,8 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Column;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Future;
@@ -28,10 +30,12 @@ public class Offerta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @FutureOrPresent(message = "La data di inizio dell'offerta deve essere nel presente o nel futuro")
     @Column(name = "offer_start_time")
     private LocalDate offerStartTime;
 
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @Future(message = "La data di fine dell'offerta deve essere nel futuro")
     @Column(name = "offer_end_time")
     private LocalDate offerEndTime;

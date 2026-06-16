@@ -27,7 +27,7 @@
                 <p th:text="*{offerStartTime}"></p>
                 <p th:text="*{offerEndTime}"></p>
 
-                <a th:href="@{/offerta/edit-offer/{id}(id=${id})}" class="btn btn-primary mt-4">Modifica
+                <a th:href="@{/offerta/edit-offer/{id}(id=*{id})}" class="btn btn-primary mt-4">Modifica
                     offerta</a>
             </div>
 
