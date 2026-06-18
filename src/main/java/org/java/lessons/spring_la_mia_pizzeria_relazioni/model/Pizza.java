@@ -3,6 +3,9 @@ package org.java.lessons.spring_la_mia_pizzeria_relazioni.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
@@ -18,7 +21,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
 @Entity
-@Table(name = "Pizze")
+@Table(name = "pizze")
 public class Pizza {
 
     @Id
@@ -45,6 +48,10 @@ public class Pizza {
 
     @OneToMany(mappedBy = "pizza")
     private List<Offerta> offerte;
+
+    @ManyToMany
+    @JoinTable(name = "pizza_ingrediente", joinColumns = @JoinColumn(name = "pizza_id"), inverseJoinColumns = @JoinColumn(name = "ingrediente_id"))
+    private List<Ingrediente> ingredienti;
 
     public Integer getId() {
         return this.id;
@@ -90,8 +97,16 @@ public class Pizza {
         return this.offerte;
     }
 
-    public void setOfferte(List<Offerta> offerta) {
-        this.offerte = offerta;
+    public void setOfferte(List<Offerta> offerte) {
+        this.offerte = offerte;
+    }
+
+    public List<Ingrediente> getIngredienti() {
+        return this.ingredienti;
+    }
+
+    public void setIngredienti(List<Ingrediente> ingredienti) {
+        this.ingredienti = ingredienti;
     }
 
     @Override

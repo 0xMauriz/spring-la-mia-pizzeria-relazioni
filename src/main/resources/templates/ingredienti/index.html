@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizze</title>
+
+    <th:block th:insert="~{/fragments/fragments :: stylelinks}"></th:block>
+
+</head>
+
+<body>
+
+    <div class="p-4 w-100 d-flex justify-content-around flex-wrap">
+
+        <h1 class="w-50">Ingredienti</h1>
+
+        <div class="w-50 d-flex py-2">
+            <a th:href="@{/ingredienti/create-new}" class="ms-auto btn btn-primary">Crea nuovo ingrediente</a>
+        </div>
+
+
+        <div th:if="${ingredienti.size() > 0}" th:each="ingrediente : ${ingredienti}" th:object="${ingrediente}"
+            class="w-30 mt-4 p-3 d-flex flex-wrap bg-body-secondary">
+            <div>
+                <p class="w-100 text-center">[[*{nome}]]</p>
+            </div>
+
+            <div class="w-100 d-flex justify-content-between">
+                <form action="#" th:action="@{/ingredienti/delete/{id}(id=${ingrediente.id})}" method="post"
+                    th:object="${ingrediente}">
+                    <button class="btn btn-danger" type="submit">Delete</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+</body>
